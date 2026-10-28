@@ -64,25 +64,108 @@
 > Full detail: **[Where this data comes from](https://apievangelist.com/about/where-our-data-comes-from)**
 <!-- API-EVANGELIST-PROVENANCE:END -->
 
-Acres Manufacturing Company (also trading as Acres 4.0), of Las Vegas, Nevada, builds **Foundation** —
-a casino management system that connects directly to a slot machine's SAS port and streams every
-gaming-floor event in real time. Its products include FoundationHQ, Cashless Casino, Player Budget,
-Achievement Bonusing, Ticket In Bonus Out (TIBO), Video Poker Analyzer, Guardian and Kai.
+Acres Manufacturing Company (also trading as Acres 4.0), of Las Vegas, Nevada, builds Foundation — a casino management system that connects directly to a slot machine's SAS port and streams every gaming-floor event in real time. Foundation carries the operator's cashless, bonusing, ticketing, loyalty and analytics products (FoundationHQ, Cashless Casino, Player Budget, Achievement Bonusing, Ticket In Bonus Out, Video Poker Analyzer, Guardian and Kai), and it is sold as an open platform: Acres publishes a Foundation App Store and gives third-party developers an event API onto the same floor data its own applications consume. The public developer surface is the Foundation Event Replay API — real-time and historical WebSocket streams of SAS 6.02 exception events, meter movements, machine info and player-card events, documented per version in the company's own acres4 GitHub organization — plus the AcresBLE iOS and Android SDKs, which let a partner mobile app card a player in and fund or cash out a slot or table over Bluetooth Low Energy. Foundation communication is TLS 1.3 and Acres states its APIs require mTLS for authentication.
 
-## Public developer surface
+**Areas:** Casino Gaming · Casino Management System · Gaming Technology · Slot Machines · Cashless Payments · Real-Time Data · Event Streaming · WebSocket · Bluetooth Low Energy · Loyalty and Bonusing · Hospitality
 
-- **Foundation Event Replay API** — two WebSocket channels (real-time and historical replay) onto the
-  Foundation event bus, documented per version at
-  [acres4/foundation-documentation](https://github.com/acres4/foundation-documentation). 80 documented
-  packet types and 190 meter names, all keyed to the Slot Accounting System (SAS) 6.02 protocol. The
-  host is per casino property: `wss://{property}.kailabor.com/nex7/sas-reader/ws/...`
-- **AcresBLE SDKs** — first-party [iOS](https://github.com/acres4/ios-sdk) and
-  [Android](https://github.com/acres4/android-sdk) Bluetooth Low Energy libraries for player card-in
-  and slot/table funding and cash-out.
+## Acres Manufacturing on APIs.io
 
-No OpenAPI, AsyncAPI, GraphQL SDL, Postman collection, MCP server, A2A agent card or `/.well-known/`
-document is published on any Acres host. Acres states on its FAQ that Foundation communication uses
-TLS 1.3 and that its APIs require mTLS for authentication.
+Everything profiled for Acres Manufacturing is published on APIs.io rather than in this repository. Start at the provider page — **[apis.io/providers/acres-manufacturing/](https://apis.io/providers/acres-manufacturing/)** — or go straight to one of the APIs or properties below.
 
-- Website: https://acresmanufacturing.com
-- Secondary-market listing this profile was harvested from: https://forgeglobal.com/acres-manufacturing_stock/
+### APIs (2)
+
+- [Foundation Event Replay API](https://apis.io/apis/acres-manufacturing/foundation-event-replay-api/) — WebSocket streaming API onto the Foundation event bus. Two channels are documented: a real-time event streamer that pushes every event as it is collected…
+- [AcresBLE SDK (Bluetooth Low Energy)](https://apis.io/apis/acres-manufacturing/acresble-sdk-bluetooth-low-energy/) — First-party Bluetooth Low Energy SDK, published for iOS (Swift package) and Android (Kotlin), that lets a technology partner's mobile app talk directly to…
+
+### Published properties
+
+Each property below is a page on APIs.io carrying the machine-readable artifact and what it says.
+
+#### AsyncAPI (1)
+
+Event-driven and webhook contracts.
+
+- [Acres Manufacturing Foundation Events](https://apis.io/asyncapis/acres-manufacturing/acres-manufacturing-foundation-events/)
+
+#### Security (2)
+
+Authentication, trust centre, and vulnerability disclosure.
+
+- [Acres Manufacturing Authentication](https://apis.io/security/acres-manufacturing/acres-manufacturing-authentication/)
+- [Acres Manufacturing Domain Security](https://apis.io/security/acres-manufacturing/acres-manufacturing-domain-security/)
+
+#### Plans and pricing (1)
+
+Published plans, tiers and prices.
+
+- [Acres Manufacturing Plans Pricing](https://apis.io/plans/acres-manufacturing/acres-manufacturing-plans-pricing/)
+
+#### Rate limits (1)
+
+Published request limits.
+
+- [Acres Manufacturing Rate Limits](https://apis.io/rate-limits/acres-manufacturing/acres-manufacturing-rate-limits/)
+
+## Where to find this API
+
+Links to the company's own pages. This repository publishes no copy of their specifications — the canonical document is theirs and lives at the URLs below.
+
+- [Website](https://acresmanufacturing.com)
+- [Documentation](https://github.com/acres4/foundation-documentation)
+- [API reference](https://github.com/acres4/foundation-documentation/blob/master/apis/event/1.4/usage.md)
+- [Blog](https://acresmanufacturing.com/blog/)
+- [Privacy policy](https://acresmanufacturing.com/privacy/)
+- [GitHub](https://github.com/acres4)
+
+## API Evangelist rating
+
+**Kin Score 35.0** — thin · rubric 0.24.0 · scored 2026-10-17
+
+| Facet | Score |
+|---|---|
+| Discoverability | 57.1 |
+| Contract quality | 45.3 |
+| Contract governance | 18.2 |
+| Operational transparency | 42.1 |
+| Developer ergonomics | 38.1 |
+| Access clarity | 10.5 |
+
+**Agent readiness 23.6** — agent-aware
+
+| Agent-readiness dimension | Result |
+|---|---|
+| Spec Presence | yes |
+| Agentic Access | — |
+| Reversibility Documented | — |
+| MCP Server | — |
+| Auth Clarity | bearer (partial credit) |
+| Idempotency | — |
+| Error Semantics | — |
+| OpenAPI Examples | documented (partial credit) |
+| Rate Limit Signal | documented (partial credit) |
+| Event Surface Described | yes |
+| Agent Skills | — |
+| Well Known Catalog | — |
+| Consent Identity | — |
+| Agent Card | — |
+| Dry Run Mode | — |
+| Delegated Identity | — |
+| Protected Resource Metadata | — |
+| Dynamic Client Registration | — |
+| Agentic Commerce | — |
+
+**Regulatory alignment 17.2** — Energy & Utilities
+
+The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/acres-manufacturing/](https://apis.io/providers/acres-manufacturing/).
+
+## How this profile is made
+
+API Evangelist profiles a company's public API surface the way a developer would find it: the website, developer portal and documentation, the specifications it publishes, its public repositories, and its pricing, status and changelog pages. From that it derives the properties above — contracts split per API, workflows, schemas, collections, governance rules, plans and rate limits — and scores them against the published [Kin Score rubric](https://github.com/api-evangelist/kin-score).
+
+The artifacts are published on [APIs.io](https://apis.io), not in this repository. This repository is the public record for Acres Manufacturing: the place to say something is wrong, missing or out of date, and to ask for a re-score or a removal.
+
+## Open an issue
+
+- **Something about this listing** — a wrong description, a missing API, a stale artifact or a question about the rating: [open an issue on this repository](https://github.com/api-evangelist/acres-manufacturing/issues/new).
+- **A new API, or one that is not in the catalog yet** — [submit it on APIs.io](https://apis.io/add/).
+- **Anything else** — [the APIs.io inbox](https://github.com/api-search/inbox/issues/new) or [info@apievangelist.com](mailto:info@apievangelist.com).
